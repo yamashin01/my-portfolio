@@ -1,9 +1,10 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
-import { POSTS_TAG } from "@/lib/content";
+import { POSTS_TAG, WORKS_TAG } from "@/lib/content";
 
 /**
- * microCMS の Webhook（カスタム通知）を受けて、記事のキャッシュを更新します。
+ * microCMS の Webhook（カスタム通知）を受けて、記事と制作実績のキャッシュを更新します。
+ * blogs と works の両方の API に、同じ URL・シークレットで Webhook を設定してください。
  * microCMS 側でシークレットを設定し、同じ値を MICROCMS_WEBHOOK_SECRET に入れてください。
  * 署名（x-microcms-signature）は、リクエスト本文の HMAC-SHA256（16進数）です。
  */
@@ -26,6 +27,8 @@ export async function POST(request: Request) {
     return Response.json({ message: "Invalid signature" }, { status: 401 });
   }
 
+  // どちらの API の通知でも、両方まとめて更新します（件数が少ないので十分です）
   revalidateTag(POSTS_TAG, "max");
+  revalidateTag(WORKS_TAG, "max");
   return Response.json({ revalidated: true });
 }
