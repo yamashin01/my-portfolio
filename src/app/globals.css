@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI",
+    Meiryo, sans-serif;
+}
+
+/* 記事本文（microCMS のリッチエディタの HTML）の見た目 */
+.post-body {
+  line-height: 1.9;
+}
+.post-body > * + * {
+  margin-top: 1.25em;
+}
+.post-body h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2em;
+}
+.post-body h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.5em;
+}
+.post-body a {
+  text-decoration: underline;
+}
+.post-body ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+.post-body ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.post-body code {
+  font-family: ui-monospace, monospace;
+  background: rgb(127 127 127 / 0.15);
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+.post-body pre {
+  overflow-x: auto;
+  padding: 1em;
+  border-radius: 6px;
+  background: rgb(127 127 127 / 0.15);
+}
+.post-body pre code {
+  background: none;
+  padding: 0;
+}
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+.post-body blockquote {
+  border-left: 4px solid rgb(127 127 127 / 0.4);
+  padding-left: 1em;
+  opacity: 0.85;
+}
